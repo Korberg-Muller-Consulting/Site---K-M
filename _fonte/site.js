@@ -13,7 +13,8 @@
       btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     });
     nav.addEventListener("click", function(e){
-      if (e.target.tagName === "A") { nav.classList.remove("open"); btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label","Abrir menu"); }
+      var link = e.target.closest && e.target.closest("a");
+      if (link) { nav.classList.remove("open"); btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label","Abrir menu"); }
     });
   }
 
@@ -55,7 +56,7 @@
     }
   }
 
-  // Pré-seleciona o interesse do formulário (ex.: ?interesse=plataforma vindo da página da plataforma)
+  // Pré-seleciona o interesse do formulário (ex.: ?interesse=plataforma vindo de links externos)
   try {
     var key = new URLSearchParams(location.search).get("interesse");
     if (key) {
@@ -64,21 +65,27 @@
     }
   } catch(e){}
 
-  // Formulário (só na página inicial): envia via Web3Forms direto para contato@korbergmuller.com.br
-  var form = document.getElementById("form-contato"), status = document.getElementById("form-status");
-  if (form && status) {
-    var valid = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
+  // Formulários (Home #form-contato e Plataforma #form-demo): envia via Web3Forms direto para contato@korbergmuller.com.br
+  var validEmail = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
+  [].forEach.call(document.querySelectorAll("form[data-km-form]"), function(form){
+    var status = form.querySelector(".form-status");
+    if (!status) return;
+    var submitBtn = form.querySelector("button[type=submit]");
+    var defaultLabel = submitBtn ? submitBtn.textContent : "Enviar mensagem";
+    var formName = form.getAttribute("data-km-form") || "Contato Principal";
     form.addEventListener("submit", function(e){
       e.preventDefault();
-      var nome = form.nome.value.trim(), email = form.email.value.trim(), msg = form.mensagem.value.trim();
-      if (!nome || !msg || !valid(email)) {
+      var nome = form.nome ? form.nome.value.trim() : "";
+      var email = form.email ? form.email.value.trim() : "";
+      var msg = form.mensagem ? form.mensagem.value.trim() : "";
+      if (!nome || !msg || !validEmail(email)) {
         status.textContent = "Para continuar, preencha o nome, um e-mail válido e a mensagem.";
-        (!nome ? form.nome : !valid(email) ? form.email : form.mensagem).focus();
+        status.style.color = "#c62828";
+        (!nome && form.nome ? form.nome : !validEmail(email) && form.email ? form.email : form.mensagem).focus();
         return;
       }
-      var btn = form.querySelector("button[type=submit]");
-      btn.disabled = true;
-      btn.textContent = "Enviando…";
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Enviando…"; }
+      var interesseVal = form.interesse ? form.interesse.value : "";
       var data = new FormData(form);
       fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -92,9 +99,10 @@
             window.dataLayer = window.dataLayer || [];
             window.dataLayer.push({
               'event': 'lead_form_submitted',
-              'form_name': 'Contato Principal'
+              'form_name': formName,
+              'interesse': interesseVal
             });
-          } catch(e){}
+          } catch(err){}
         } else {
           status.textContent = "Erro ao enviar. Tente novamente ou escreva para " + CONTACT_EMAIL + ".";
           status.style.color = "#c62828";
@@ -103,15 +111,14 @@
         status.textContent = "Erro de conexão. Tente novamente ou escreva para " + CONTACT_EMAIL + ".";
         status.style.color = "#c62828";
       }).finally(function(){
-        btn.disabled = false;
-        btn.textContent = "Enviar mensagem";
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = defaultLabel; }
       });
     });
-  }
+  });
 
   // Ilustrações e seções: animam quando entram na tela
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var revealSel = ".sec-head, .manifesto .cols, .cap-grid, .cap-wide, .deliv, .fit, .steps, .faq, .lead-grid, .related, .contact .cols, .callout .cols, .group-title, .princ-grid, .post-list, .article-body, .stat-grid, .numbers-chart";
+  var revealSel = ".sec-head, .manifesto .cols, .cap-grid, .cap-wide, .deliv, .fit, .steps, .faq, .lead-grid, .related, .contact .cols, .callout .cols, .group-title, .princ-grid, .post-list, .stat-grid, .numbers-chart";
   var targets = [].slice.call(document.querySelectorAll(".illo"));
   [].forEach.call(document.querySelectorAll(revealSel), function(el){ el.classList.add("reveal"); targets.push(el); });
   if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -119,7 +126,7 @@
   } else {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in-view"); io.unobserve(en.target); } });
-    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
     targets.forEach(function(el){ io.observe(el); });
   }
 
@@ -135,17 +142,21 @@
       wrap.addEventListener("pointerleave", function(){ svg.style.setProperty("--mx", 0); svg.style.setProperty("--my", 0); });
     });
   }
-  // Rastreamento de conversão: cliques no WhatsApp
+
+  // Rastreamento de conversões: WhatsApp, demonstração da plataforma e acesso à área logada
   document.addEventListener("click", function(e){
-    var a = e.target.closest && e.target.closest("a[href*='wa.me'], a[href*='whatsapp.com']");
-    if (a) {
-      try {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-          'event': 'whatsapp_click',
-          'destination': '5551998107741'
-        });
-      } catch(err){}
-    }
+    var a = e.target.closest && e.target.closest("a");
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    try {
+      window.dataLayer = window.dataLayer || [];
+      if (href.indexOf("wa.me") !== -1 || href.indexOf("whatsapp.com") !== -1) {
+        window.dataLayer.push({ 'event': 'whatsapp_click', 'destination': '5551998107741' });
+      } else if (href.indexOf("app.korbergmuller.com.br") !== -1) {
+        window.dataLayer.push({ 'event': 'app_login_click', 'location': location.pathname });
+      } else if (a.hasAttribute("data-demo-cta")) {
+        window.dataLayer.push({ 'event': 'demo_cta_click', 'location': location.pathname });
+      }
+    } catch(err){}
   });
 })();

@@ -3,14 +3,13 @@
 
 NAME = "K&amp;M Gestão"
 
-TITLE = "K&amp;M Gestão: plataforma de gestão com IA para PMEs | Korberg &amp; Müller"
+TITLE = "K&amp;M Gestão: plataforma com IA para PMEs | Korberg &amp; Müller"
 DESC = ("Plataforma de gestão com IA da Korberg & Müller para PMEs: planejamento, CRM, tarefas, projetos, "
         "pessoas, processos e financeiro em um só lugar.")
-H1 = "K&amp;M Gestão: a plataforma de gestão com IA para pequenas e médias empresas"
+H1 = "K&amp;M Gestão: plataforma de gestão com IA para PMEs"
 OFFER = "Estratégia, vendas, execução e pessoas em um só lugar."
-LEDE = ("A mesma plataforma que usamos para gerir a Korberg &amp; Müller e os projetos dos nossos clientes, agora disponível "
-        "para a sua empresa. Planejamento estratégico, CRM, tarefas, projetos, processos, pessoas e financeiro conectados, "
-        "com especialistas de IA que conhecem o contexto do seu negócio.")
+LEDE = ("A plataforma que usamos na Korberg &amp; Müller e nos projetos com clientes, agora disponível para empresas de todo o Brasil: "
+        "planejamento, CRM, tarefas, processos, pessoas, financeiro e especialistas de IA conectados ao contexto do seu negócio.")
 
 INTRO_H = "Por que uma plataforma única"
 INTRO = [
@@ -59,7 +58,7 @@ FAQ = [
   ("O que é a K&amp;M Gestão?",
    "É uma plataforma de gestão empresarial na nuvem, criada pela Korberg &amp; Müller Consulting, que reúne planejamento estratégico, indicadores, CRM, tarefas, projetos, processos, pessoas, financeiro e especialistas de IA em um só lugar. Funciona no navegador, sem instalação."),
   ("Para que tipo de empresa ela é indicada?",
-   "Para pequenas e médias empresas que querem organizar a gestão, ligar a estratégia à execução do dia a dia e parar de depender de planilhas e aplicativos soltos. Os módulos podem ser ativados aos poucos, conforme a maturidade da empresa."),
+   "Para pequenas e médias empresas de todo o Brasil que querem organizar a gestão, ligar a estratégia à execução do dia a dia e parar de depender de planilhas e aplicativos soltos. Os módulos podem ser ativados aos poucos, conforme a maturidade da empresa."),
   ("Como faço para acessar?",
    "Pelo botão Entrar, no canto superior direito do site da Korberg &amp; Müller. O acesso é individual, com e-mail e senha, e cada pessoa é convidada pelo administrador da empresa."),
   ("Preciso contratar a consultoria para usar a plataforma?",
@@ -74,47 +73,59 @@ FAQ = [
    "O valor depende do número de usuários e dos módulos ativados. Depois da demonstração, enviamos uma proposta com o plano adequado ao porte da sua empresa."),
 ]
 
-# Ilustração do painel (SVG próprio, sem captura de tela)
-HERO_SVG = '''<svg viewBox="0 0 520 400" role="img" aria-label="Ilustração do painel da plataforma K&amp;M Gestão, com menu lateral, indicadores, gráfico e quadro de tarefas" style="width:100%;height:auto;display:block">
-  <rect x="0" y="0" width="520" height="400" rx="6" fill="#0F2D54" stroke="rgba(255,255,255,.14)"/>
+RELATED_SERVICES = ["estrategia-de-ia", "consultoria-de-rh", "integracoes", "governanca-de-ia"]
+
+# Diagrama editorial da arquitetura da plataforma (sem números fictícios)
+HERO_SVG = '''<svg viewBox="0 0 520 380" role="img" aria-label="Diagrama do ambiente da plataforma K&amp;M Gestão, reunindo Estratégia, CRM, Execução, Pessoas, Processos, Financeiro e Especialistas de IA" style="width:100%;height:auto;display:block">
+  <rect x="0" y="0" width="520" height="380" rx="6" fill="#0F2D54" stroke="rgba(255,255,255,.16)"/>
   <rect x="0" y="0" width="520" height="34" rx="6" fill="#0C2647"/>
-  <circle cx="18" cy="17" r="4" fill="rgba(255,255,255,.25)"/><circle cx="32" cy="17" r="4" fill="rgba(255,255,255,.18)"/><circle cx="46" cy="17" r="4" fill="rgba(255,255,255,.12)"/>
-  <rect x="150" y="10" width="220" height="14" rx="7" fill="rgba(255,255,255,.08)"/>
-  <rect x="0" y="34" width="112" height="366" fill="#0A2342"/>
-  <g fill="rgba(255,255,255,.22)">
-    <rect x="16" y="54" width="70" height="8" rx="2" fill="#8DB3FF"/>
-    <rect x="16" y="80" width="80" height="7" rx="2"/><rect x="16" y="102" width="62" height="7" rx="2"/>
-    <rect x="16" y="124" width="74" height="7" rx="2"/><rect x="16" y="146" width="56" height="7" rx="2"/>
-    <rect x="16" y="168" width="68" height="7" rx="2"/><rect x="16" y="190" width="60" height="7" rx="2"/>
-    <rect x="16" y="212" width="78" height="7" rx="2"/>
+  <circle cx="18" cy="17" r="4" fill="rgba(255,255,255,.28)"/><circle cx="32" cy="17" r="4" fill="rgba(255,255,255,.18)"/><circle cx="46" cy="17" r="4" fill="rgba(255,255,255,.12)"/>
+  <text x="260" y="21" text-anchor="middle" fill="#B8C6DA" font-family="Manrope,Arial,sans-serif" font-size="11" font-weight="600">app.korbergmuller.com.br</text>
+  <rect x="0" y="34" width="136" height="346" fill="#0A2342"/>
+  <g font-family="Manrope,Arial,sans-serif" font-size="10.5" font-weight="500" fill="#B8C6DA">
+    <rect x="10" y="48" width="116" height="24" rx="3" fill="rgba(141,179,255,.16)"/>
+    <text x="18" y="64" fill="#FFFFFF" font-weight="600">Estratégia &amp; BSC</text>
+    <text x="18" y="92">Vendas &amp; CRM</text>
+    <text x="18" y="118">Execução &amp; Gantt</text>
+    <text x="18" y="144">Pessoas &amp; RH</text>
+    <text x="18" y="170">Processos</text>
+    <text x="18" y="196">Financeiro &amp; DRE</text>
+    <text x="18" y="222">Marketing</text>
+    <rect x="10" y="242" width="116" height="26" rx="3" fill="rgba(36,87,214,.35)" stroke="rgba(141,179,255,.45)"/>
+    <text x="18" y="259" fill="#8DB3FF" font-weight="600">Especialistas IA</text>
   </g>
-  <g>
-    <rect x="128" y="50" width="118" height="62" rx="3" fill="rgba(255,255,255,.06)"/>
-    <rect x="140" y="62" width="50" height="6" rx="2" fill="rgba(255,255,255,.35)"/>
-    <text x="140" y="96" fill="#fff" font-family="Manrope,Arial,sans-serif" font-size="22" font-weight="600">87%</text>
-    <rect x="258" y="50" width="118" height="62" rx="3" fill="rgba(255,255,255,.06)"/>
-    <rect x="270" y="62" width="60" height="6" rx="2" fill="rgba(255,255,255,.35)"/>
-    <text x="270" y="96" fill="#fff" font-family="Manrope,Arial,sans-serif" font-size="22" font-weight="600">42</text>
-    <rect x="388" y="50" width="118" height="62" rx="3" fill="rgba(255,255,255,.06)"/>
-    <rect x="400" y="62" width="44" height="6" rx="2" fill="rgba(255,255,255,.35)"/>
-    <text x="400" y="96" fill="#8DB3FF" font-family="Manrope,Arial,sans-serif" font-size="22" font-weight="600">+18%</text>
+  <g font-family="Manrope,Arial,sans-serif">
+    <rect x="148" y="48" width="112" height="58" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.08)"/>
+    <text x="159" y="68" fill="#8DB3FF" font-size="10" font-weight="700">ESTRATÉGIA</text>
+    <text x="159" y="88" fill="#FFFFFF" font-size="12.5" font-weight="600">BSC &amp; Metas</text>
+    <rect x="272" y="48" width="112" height="58" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.08)"/>
+    <text x="283" y="68" fill="#8DB3FF" font-size="10" font-weight="700">COMERCIAL</text>
+    <text x="283" y="88" fill="#FFFFFF" font-size="12.5" font-weight="600">Funis &amp; CRM</text>
+    <rect x="396" y="48" width="112" height="58" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.08)"/>
+    <text x="407" y="68" fill="#8DB3FF" font-size="10" font-weight="700">OPERAÇÃO</text>
+    <text x="407" y="88" fill="#FFFFFF" font-size="12.5" font-weight="600">Projetos &amp; Atas</text>
   </g>
-  <rect x="128" y="124" width="378" height="120" rx="3" fill="rgba(255,255,255,.04)"/>
-  <g stroke="rgba(255,255,255,.08)"><line x1="140" y1="160" x2="494" y2="160"/><line x1="140" y1="192" x2="494" y2="192"/><line x1="140" y1="224" x2="494" y2="224"/></g>
-  <path d="M140 222 L184 210 L228 214 L272 194 L316 188 L360 168 L404 162 L448 146 L494 136" fill="none" stroke="#8DB3FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="494" cy="136" r="4.5" fill="#fff"/>
-  <g>
-    <rect x="128" y="256" width="118" height="130" rx="3" fill="rgba(255,255,255,.04)"/>
-    <rect x="258" y="256" width="118" height="130" rx="3" fill="rgba(255,255,255,.04)"/>
-    <rect x="388" y="256" width="118" height="130" rx="3" fill="rgba(255,255,255,.04)"/>
-    <rect x="138" y="266" width="46" height="6" rx="2" fill="rgba(255,255,255,.35)"/>
-    <rect x="268" y="266" width="56" height="6" rx="2" fill="rgba(255,255,255,.35)"/>
-    <rect x="398" y="266" width="40" height="6" rx="2" fill="rgba(255,255,255,.35)"/>
-    <g fill="rgba(255,255,255,.1)">
-      <rect x="136" y="282" width="102" height="30" rx="2"/><rect x="136" y="318" width="102" height="30" rx="2"/><rect x="136" y="354" width="102" height="24" rx="2"/>
-      <rect x="266" y="282" width="102" height="30" rx="2"/><rect x="266" y="318" width="102" height="30" rx="2"/>
-      <rect x="396" y="282" width="102" height="30" rx="2"/>
-    </g>
-    <rect x="136" y="282" width="3" height="30" fill="#8DB3FF"/><rect x="266" y="318" width="3" height="30" fill="#8DB3FF"/><rect x="396" y="282" width="3" height="30" fill="#8DB3FF"/>
+  <rect x="148" y="120" width="360" height="114" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)"/>
+  <text x="162" y="140" fill="#B8C6DA" font-family="Manrope,Arial,sans-serif" font-size="11" font-weight="600">Indicadores conectados à execução</text>
+  <g stroke="rgba(255,255,255,.08)"><line x1="162" y1="164" x2="494" y2="164"/><line x1="162" y1="190" x2="494" y2="190"/><line x1="162" y1="216" x2="494" y2="216"/></g>
+  <path d="M162 212 L204 202 L248 206 L290 188 L334 182 L378 166 L422 160 L464 146 L494 138" fill="none" stroke="#8DB3FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="494" cy="138" r="4.5" fill="#fff"/>
+  <g font-family="Manrope,Arial,sans-serif">
+    <rect x="148" y="248" width="174" height="116" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)"/>
+    <text x="160" y="268" fill="#B8C6DA" font-size="11" font-weight="600">Quadro da equipe</text>
+    <rect x="160" y="280" width="150" height="22" rx="2" fill="rgba(255,255,255,.09)"/>
+    <rect x="160" y="280" width="3" height="22" fill="#8DB3FF"/>
+    <text x="170" y="295" fill="#DCE5F1" font-size="10.5">Revisar metas do trimestre</text>
+    <rect x="160" y="308" width="150" height="22" rx="2" fill="rgba(255,255,255,.09)"/>
+    <rect x="160" y="308" width="3" height="22" fill="#8DB3FF"/>
+    <text x="170" y="323" fill="#DCE5F1" font-size="10.5">Propostas em negociação</text>
+    <rect x="160" y="336" width="150" height="18" rx="2" fill="rgba(255,255,255,.06)"/>
+    <text x="170" y="349" fill="#9FB2CC" font-size="10">Instruções &amp; fluxos</text>
+    <rect x="334" y="248" width="174" height="116" rx="3" fill="rgba(36,87,214,.18)" stroke="rgba(141,179,255,.35)"/>
+    <text x="346" y="268" fill="#8DB3FF" font-size="11" font-weight="700">Especialista de IA</text>
+    <text x="346" y="289" fill="#DCE5F1" font-size="10.5">Contexto da sua empresa:</text>
+    <text x="346" y="308" fill="#B8C6DA" font-size="10">• BSC, processos e clientes</text>
+    <text x="346" y="325" fill="#B8C6DA" font-size="10">• Claude (MCP), GPT, Gemini</text>
+    <text x="346" y="342" fill="#B8C6DA" font-size="10">• Permissões por papel</text>
   </g>
 </svg>'''

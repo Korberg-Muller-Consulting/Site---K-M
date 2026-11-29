@@ -157,7 +157,7 @@ form{background:#fff;padding:40px;border-top:3px solid var(--navy)}
 .wa-float:hover{background:#0B6332;color:#fff}
 .wa-float:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #0E7A3E}
 .wa-float svg{width:24px;height:24px;flex:none}
-@media (max-width:560px){.wa-float{right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:0 16px 0 14px}}
+@media (max-width:560px){.wa-float{right:14px;bottom:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:0;width:52px;height:52px;justify-content:center}.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
 @media print{.wa-float{display:none}}
 
 /* Rodapé */
