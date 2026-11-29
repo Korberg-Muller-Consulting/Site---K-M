@@ -4,8 +4,8 @@
 NAME = "K&amp;M Gestão"
 
 TITLE = "K&amp;M Gestão: plataforma de gestão com IA para PMEs | Korberg &amp; Müller"
-DESC = ("K&M Gestão é a plataforma de gestão empresarial com IA da Korberg & Müller: planejamento, CRM, tarefas, "
-        "projetos, pessoas, processos e financeiro em um só lugar, para pequenas e médias empresas.")
+DESC = ("Plataforma de gestão com IA da Korberg & Müller para PMEs: planejamento, CRM, tarefas, projetos, "
+        "pessoas, processos e financeiro em um só lugar.")
 H1 = "K&amp;M Gestão: a plataforma de gestão com IA para pequenas e médias empresas"
 OFFER = "Estratégia, vendas, execução e pessoas em um só lugar."
 LEDE = ("A mesma plataforma que usamos para gerir a Korberg &amp; Müller e os projetos dos nossos clientes, agora disponível "
