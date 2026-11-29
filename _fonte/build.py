@@ -11,6 +11,7 @@ from content import SERVICES, GROUPS, ICONS
 from illos import SERVICE_ILLOS, HOME_WIDE
 from articles import ARTICLES
 from charts import STATS, CHART_PORTE, SRC_BCB
+import plataforma as PLAT
 
 MODE, OUT = sys.argv[1], sys.argv[2]
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +19,8 @@ BASE = "https://korbergmuller.com.br/"   # endereço oficial: troque aqui ao ter
 TODAY = datetime.date.today().isoformat()
 WA_NUMBER = "5551998107741"
 WA_DISPLAY = "(51) 99810-7741"
+# Endereço da área logada (plataforma K&M Gestão). Subdomínio próprio apontado para o Cloudflare Pages da plataforma.
+APP_URL = "https://app.korbergmuller.com.br/"
 LEGAL = "NBNG COMERCIO E SERVICOS LTDA - ME, CNPJ 24.206.394/0001-05"
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 
@@ -52,6 +55,7 @@ BRAND_SVG = '''<svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
       </svg>'''
 CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 WA_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5l1.3-3.7A8 8 0 1 1 8.4 18.8z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg>'
+LOGIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>'
 LINKEDIN_URL = "https://www.linkedin.com/company/korberg-m%C3%BCller-consulting/"
 LINKEDIN_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="width:16px;height:16px;min-width:16px;max-width:16px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
 
@@ -159,10 +163,12 @@ def header(depth, current=None):
     </button>
     <nav class="nav" id="menu" aria-label="Principal">
       <a href="{page_href('servicos/', depth)}"{cur('servicos')}>Serviços</a>
+      <a href="{page_href('plataforma/', depth)}"{cur('plataforma')}>Plataforma</a>
       <a href="{page_href('insights/', depth)}"{cur('insights')}>Insights</a>
       <a href="{home_anchor('abordagem', depth)}">Abordagem</a>
       <a href="{home_anchor('metodo', depth)}">Método</a>
       {nav_lid(depth)}      <a class="nav-cta" href="{home_anchor('contato', depth)}">Fale conosco</a>
+      <a class="nav-login" href="{APP_URL}" rel="nofollow">{LOGIN_ICON}<span>Entrar</span></a>
     </nav>
   </div>
 </header>
@@ -192,6 +198,8 @@ def footer(depth, wa_subject=None):
       <nav class="foot-col" aria-label="Institucional">
         <p class="foot-title">Institucional</p>
           <a href="{page_href('servicos/', depth)}">Todos os serviços</a>
+          <a href="{page_href('plataforma/', depth)}">Plataforma K&amp;M Gestão</a>
+          <a href="{APP_URL}" rel="nofollow">Entrar na plataforma</a>
           <a href="{page_href('insights/', depth)}">Insights</a>
           <a href="{home_anchor('abordagem', depth)}">Abordagem</a>
           {nav_lid(depth)}          <a href="{home_anchor('contato', depth)}">Contato</a>
@@ -469,6 +477,7 @@ def build_home():
             <label for="interesse">Interesse principal</label>
             <select id="interesse" name="interesse">
 {opts}
+              <option data-key="plataforma">Plataforma K&amp;M Gestão (demonstração)</option>
             </select>
           </div>
           <div class="field"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required maxlength="2000"></textarea></div>
@@ -751,6 +760,130 @@ def build_article(a):
 ''' + footer(d)
     write(path + "index.html", html)
 
+
+# ---------- Plataforma K&M Gestão ----------
+def build_platform():
+    d = 1
+    path = "plataforma/"
+    demo_href = (pref(d) + ("index.html" if MODE == "preview" else "")) + "?interesse=plataforma#contato"
+    name_plain = strip_amp(PLAT.NAME)
+    app_ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name_plain,
+              "alternateName": ["KM Gestão", "Plataforma K&M", "K&M Gestão Korberg & Müller"],
+              "applicationCategory": "BusinessApplication", "applicationSubCategory": "Gestão empresarial (ERP e CRM)",
+              "operatingSystem": "Web", "inLanguage": "pt-BR", "url": url(path), "description": strip_amp(PLAT.DESC),
+              "featureList": [strip_amp(t) for t, _ in PLAT.MODULES],
+              "provider": ORG_REF, "publisher": ORG_REF, "areaServed": {"@type": "Country", "name": "Brasil"},
+              "image": url("og-image.png")}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": strip_amp(q), "acceptedAnswer": {"@type": "Answer", "text": strip_amp(a)}} for q, a in PLAT.FAQ]}
+    lds = [app_ld, crumbs_ld([("Início", ""), ("Plataforma", path)]), faq_ld]
+    intro = "".join(f"<p>{x}</p>" for x in PLAT.INTRO)
+    mods = "".join(f'\n        <article><h3>{t}</h3><p>{p}</p></article>' for t, p in PLAT.MODULES)
+    integ = "".join(f'\n        <li>{x}</li>' for x in PLAT.INTEGRATIONS)
+    fit = "".join(f'\n        <li>{CHECK}<span>{x}</span></li>' for x in PLAT.FIT)
+    steps = "".join(f'\n        <li><h3>{t}</h3><p>{p}</p></li>' for t, p in PLAT.STEPS)
+    sec = "".join(f'\n        <article><h3>{t}</h3><p>{p}</p></article>' for t, p in PLAT.SECURITY)
+    faq = "".join(f'\n        <details><summary>{q}</summary><p>{a}</p></details>' for q, a in PLAT.FAQ)
+    wa = wa_link("a plataforma K&M Gestão")
+    html = head(d, PLAT.TITLE, PLAT.DESC, path, lds) + header(d, "plataforma") + f"""
+<main id="conteudo">
+  <section class="page-hero has-photo plat-hero" aria-labelledby="page-title">
+    <div class="wrap"><div class="hero-text">
+      <ol class="crumbs" aria-label="Você está em"><li><a href="{page_href('', d)}">Início</a></li><li aria-current="page">Plataforma</li></ol>
+      <h1 id="page-title">{PLAT.H1}</h1>
+      <p class="offer">{PLAT.OFFER}</p>
+      <p class="lede">{PLAT.LEDE}</p>
+      <div class="btn-row">
+        <a class="btn btn-light" href="{demo_href}">Solicitar demonstração</a>
+        <a class="btn btn-ghost" href="{APP_URL}" rel="nofollow">Já sou cliente: entrar</a>
+      </div>
+    </div>
+      <figure class="hero-figure plat-figure">{PLAT.HERO_SVG}</figure>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:0">
+        <h2 id="intro-title">{PLAT.INTRO_H}</h2>
+        <div class="prose">{intro}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec caps" aria-labelledby="mod-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="mod-title">O que a plataforma reúne</h2>
+        <p>Módulos que podem ser ativados aos poucos, conforme a empresa amadurece a gestão.</p>
+      </div>
+      <div class="deliv">{mods}
+      </div>
+      <h3 class="plat-integ-title">Integrações</h3>
+      <ul class="plat-integ">{integ}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="fit-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="fit-title">Para quem é</h2>
+        <p>Situações comuns em pequenas e médias empresas em que a plataforma faz diferença.</p>
+      </div>
+      <ul class="fit">{fit}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec method" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="steps-title">Como começar</h2>
+        <p>Da demonstração ao uso no dia a dia, com acompanhamento da Korberg &amp; Müller.</p>
+      </div>
+      <ol class="steps">{steps}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="seg-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="seg-title">Segurança e privacidade</h2>
+        <p>Construída com segurança desde o primeiro dia, seguindo os princípios da LGPD.</p>
+      </div>
+      <div class="deliv">{sec}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec caps" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-title">Perguntas frequentes</h2>
+      </div>
+      <div class="faq">{faq}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div>
+        <h2 id="cta-title">Veja a K&amp;M Gestão funcionando</h2>
+        <p>Agende uma demonstração de 30 minutos. Mostramos a plataforma com exemplos do seu setor e enviamos uma proposta no tamanho da sua empresa.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-light" href="{demo_href}">Solicitar demonstração</a>
+        <a class="btn btn-ghost" href="{wa}" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+""" + footer(d, "a plataforma K&M Gestão")
+    write(path + "index.html", html)
+
 # ---------- 404 ----------
 def build_404():
     global ABS
@@ -790,13 +923,27 @@ def build_assets():
 .foot-social svg{width:16px;height:16px;min-width:16px;max-width:16px}
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .nav a[aria-current="page"]{color:#fff;text-decoration:underline;text-underline-offset:6px}
+/* Botão Entrar (área logada da plataforma) */
+.nav .nav-login{display:inline-flex;align-items:center;gap:8px;color:#fff;border:1px solid rgba(255,255,255,.45);padding:9px 16px;border-radius:2px;font-weight:600;margin-left:-12px}
+.nav .nav-login svg{width:18px;height:18px;flex:none}
+.nav .nav-login:hover{border-color:#fff;background:rgba(255,255,255,.08);color:#fff}
+.nav a.nav-login{background-image:none;padding-bottom:9px}
+@media (max-width:1120px) and (min-width:861px){.nav{gap:22px}.nav .nav-login{margin-left:-6px}}
+@media (max-width:860px){.nav .nav-login{margin:12px 0 0;justify-content:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.45)}}
+/* Página da plataforma */
+.plat-figure{margin:0;max-width:none}
+.plat-hero.has-photo .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+@media (max-width:900px){.plat-hero.has-photo .wrap{grid-template-columns:1fr}.plat-figure{max-width:560px}}
+.plat-integ-title{font-family:var(--serif);font-weight:500;font-size:25px;color:var(--navy);margin:56px 0 18px}
+.plat-integ{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.plat-integ li{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:2px;font-size:15px;font-weight:500;color:var(--navy)}
 '''
     open(os.path.join(OUT, "assets/site.css"), "w", encoding="utf-8").write(css)
     shutil.copy(os.path.join(SRC, "site.js"), os.path.join(OUT, "assets/site.js"))
     open(os.path.join(OUT, "assets/js-flag.js"), "w").write('document.documentElement.classList.add("js");\n')
 
 def build_seo():
-    pages = [("", "1.0"), ("servicos/", "0.9")] + [("servicos/%s/" % s["slug"], "0.8") for s in SERVICES] + [("insights/", "0.7")] + [("insights/%s/" % a["slug"], "0.7") for a in ARTICLES]
+    pages = [("", "1.0"), ("servicos/", "0.9")] + [("servicos/%s/" % s["slug"], "0.8") for s in SERVICES] + [("plataforma/", "0.9"), ("insights/", "0.7")] + [("insights/%s/" % a["slug"], "0.7") for a in ARTICLES]
     urls = "\n".join(f"  <url>\n    <loc>{url(p)}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>" for p, _ in pages)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /_fonte/\n\nSitemap: {url('sitemap.xml')}\n")
@@ -824,5 +971,6 @@ def build_seo():
 build_assets(); build_home(); build_hub(); build_insights_hub()
 for a in ARTICLES: build_article(a)
 for s in SERVICES: build_service(s)
+build_platform()
 build_404(); build_seo()
 print("ok:", MODE, OUT)

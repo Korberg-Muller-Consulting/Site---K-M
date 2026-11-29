@@ -55,6 +55,15 @@
     }
   }
 
+  // Pré-seleciona o interesse do formulário (ex.: ?interesse=plataforma vindo da página da plataforma)
+  try {
+    var key = new URLSearchParams(location.search).get("interesse");
+    if (key) {
+      var opt = document.querySelector('#interesse option[data-key="' + key.replace(/[^a-z0-9-]/gi, "") + '"]');
+      if (opt) opt.selected = true;
+    }
+  } catch(e){}
+
   // Formulário (só na página inicial): envia via Web3Forms direto para contato@korbergmuller.com.br
   var form = document.getElementById("form-contato"), status = document.getElementById("form-status");
   if (form && status) {
