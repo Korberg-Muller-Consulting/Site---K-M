@@ -157,7 +157,7 @@ form{background:#fff;padding:40px;border-top:3px solid var(--navy)}
 .wa-float:hover{background:#0B6332;color:#fff}
 .wa-float:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #0E7A3E}
 .wa-float svg{width:24px;height:24px;flex:none}
-@media (max-width:560px){.wa-float{right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:0 16px 0 14px}}
+@media (max-width:560px){.wa-float{right:14px;bottom:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:0;width:52px;height:52px;justify-content:center}.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
 @media print{.wa-float{display:none}}
 
 /* Rodapé */
@@ -460,10 +460,25 @@ footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12p
 .nav a.nav-login{background-image:none;padding-bottom:9px}
 @media (max-width:1120px) and (min-width:861px){.nav{gap:22px}.nav .nav-login{margin-left:-6px}}
 @media (max-width:860px){.nav .nav-login{margin:12px 0 0;justify-content:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.45)}}
-/* Página da plataforma */
+/* Paridade tipográfica para cards de Insights com H2 */
+.post-card h2{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margin:0 0 12px;color:var(--navy)}
+.post-card h2 a{color:inherit;text-decoration:none}
+.post-card h2 a::after{content:"";position:absolute;inset:0}
+.post-card h2 a:focus-visible{outline:none}
+/* Destaque da plataforma na faixa editorial da Home */
+.editorial-media-plat{display:flex;align-items:center;justify-content:center;padding:clamp(24px,4vw,48px);background:var(--navy)}
+.editorial-media-plat svg{max-width:520px;width:100%;height:auto;box-shadow:0 20px 48px rgba(0,0,0,.32)}
+/* Separador sutil quando .cta-band antecede o rodapé escuro */
+.cta-band{border-bottom:1px solid rgba(255,255,255,.14)}
+/* Página da plataforma (ritmo vertical acima da dobra) */
 .plat-figure{margin:0;max-width:none}
-.plat-hero.has-photo .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
-@media (max-width:900px){.plat-hero.has-photo .wrap{grid-template-columns:1fr}.plat-figure{max-width:560px}}
+.plat-hero .wrap{padding-top:48px;padding-bottom:60px}
+.plat-hero .crumbs{margin-bottom:24px}
+.plat-hero h1{font-size:clamp(32px,4.2vw,54px);line-height:1.06;margin-bottom:16px;max-width:16em}
+.plat-hero .offer{font-size:clamp(20px,2.1vw,26px);margin:-4px 0 16px}
+.plat-hero .lede{font-size:18px;line-height:1.55;margin-bottom:28px}
+.plat-hero.has-photo .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px}
+@media (max-width:900px){.plat-hero .wrap{padding-top:32px;padding-bottom:44px}.plat-hero.has-photo .wrap{grid-template-columns:1fr;gap:32px}.plat-figure{max-width:560px}}
 .plat-integ-title{font-family:var(--serif);font-weight:500;font-size:25px;color:var(--navy);margin:56px 0 18px}
 .plat-integ{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .plat-integ li{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:2px;font-size:15px;font-weight:500;color:var(--navy)}
