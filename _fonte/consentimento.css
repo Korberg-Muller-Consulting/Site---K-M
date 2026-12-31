@@ -1,0 +1,18 @@
+
+/* Aviso de cookies: "Recusar" e "Aceitar" têm o mesmo destaque (LGPD) */
+.aviso-cookies{position:fixed;left:24px;bottom:24px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:70;width:min(480px,calc(100vw - 48px));padding:22px 24px;background:#fff;color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--signal);border-radius:2px;box-shadow:0 12px 36px rgba(10,35,66,.28)}
+.aviso-cookies p{margin:0 0 16px;font-size:15px;line-height:1.55}
+.aviso-cookies-acoes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.aviso-cookies button{min-height:46px;padding:10px 16px;font:600 15px/1.2 var(--sans);color:#fff;background:var(--navy);border:1px solid var(--navy);border-radius:2px;cursor:pointer}
+.aviso-cookies button:hover{background:var(--navy-3)}
+.aviso-cookies:focus{outline:none}
+.aviso-cookies button:focus-visible,.aviso-cookies a:focus-visible{outline-color:var(--signal)}
+.foot-col .foot-cookies{padding:0;border:0;background:none;color:#DCE5F1;font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.foot-col .foot-cookies:hover{color:#fff;text-decoration:underline}
+#cookies{scroll-margin-top:96px}
+.link-cookies{padding:0;border:0;background:none;color:var(--signal);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:760px){
+  .aviso-cookies{left:0;right:0;bottom:0;width:auto;padding:18px 20px calc(18px + env(safe-area-inset-bottom));border-width:3px 0 0}
+  .com-aviso-cookies .wa-float{bottom:calc(14px + var(--aviso-altura,0px))}
+}
+@media print{.aviso-cookies{display:none}}
