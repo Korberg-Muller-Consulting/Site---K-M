@@ -65,7 +65,7 @@ LINKEDIN_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentCo
 
 import hashlib
 def _asset_version():
-    data = b"".join(open(os.path.join(SRC, f), "rb").read() for f in ("base.css", "extra.css", "motion.css", "content.css", "charts.css", "site.js"))
+    data = b"".join(open(os.path.join(SRC, f), "rb").read() for f in ("base.css", "extra.css", "motion.css", "content.css", "charts.css", "consentimento.css", "site.js", "consentimento.js"))
     return hashlib.sha256(data).hexdigest()[:10]
 ASSET_V = _asset_version()
 
@@ -78,12 +78,6 @@ def head(depth, title, desc, path, jsonld, extra_robots=None, og_type="website",
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KZSZC76Z"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){{dataLayer.push(arguments);}}
-gtag('js', new Date());
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
@@ -117,7 +111,6 @@ gtag('js', new Date());
 <link rel="stylesheet" href="{p}assets/site.css?v={ASSET_V}">
 </head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZSZC76Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 '''
 
@@ -210,6 +203,7 @@ def footer(depth, wa_subject=None, preserve_wa_case=False):
           <a href="{home_anchor('abordagem', depth)}">Abordagem</a>
           {nav_lid(depth)}          <a href="{home_anchor('contato', depth)}">Contato</a>
           <a href="{page_href('privacidade/', depth)}">Privacidade</a>
+          <button type="button" class="foot-cookies" data-cookies>Preferências de cookies</button>
       </nav>
       </div>
     </div>
@@ -225,6 +219,7 @@ def footer(depth, wa_subject=None, preserve_wa_case=False):
   <span>WhatsApp</span>
 </a>
 
+<script src="{pref(depth)}assets/consentimento.js?v={ASSET_V}" data-politica="{page_href('privacidade/', depth)}#cookies" defer></script>
 <script src="{pref(depth)}assets/site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
@@ -976,7 +971,7 @@ def build_privacy():
         <ul>
           <li><strong>Formulários de contato e demonstração:</strong> nome, nome da empresa, e-mail corporativo, área de interesse e mensagem enviada voluntariamente por você.</li>
           <li><strong>Atendimento por WhatsApp e e-mail:</strong> os dados que você optar por compartilhar durante a conversa comercial ou técnica.</li>
-          <li><strong>Dados técnicos de navegação:</strong> informações agregadas de acesso e medição de desempenho do site, coletadas por ferramentas de análise (Google Tag Manager, Google Analytics 4 e Google Ads).</li>
+          <li><strong>Dados técnicos de navegação:</strong> páginas visitadas, ações no site e origem da visita, coletadas pelo Google Tag Manager, Google Analytics 4 e Google Ads <strong>somente se você aceitar os cookies de medição</strong>.</li>
         </ul>
 
         <h2>3. Como usamos esses dados</h2>
@@ -985,13 +980,17 @@ def build_privacy():
         <h2>4. Operadores e transferência técnica</h2>
         <p>Para viabilizar o funcionamento do site e o recebimento seguro das mensagens, utilizamos fornecedores de infraestrutura e formulários (como Cloudflare Pages para hospedagem, Web3Forms para encaminhamento das mensagens dos formulários ao nosso e-mail oficial e Google para medição de tráfego e campanhas).</p>
 
-        <h2>5. Retenção e segurança</h2>
+        <h2 id="cookies">5. Cookies</h2>
+        <p>Cookies de medição ajudam a saber quantas pessoas visitam o site, quais páginas são úteis e quais anúncios trazem contatos. Eles são do Google (nomes que começam com <em>_ga</em> e <em>_gcl</em>) e <strong>só são ativados depois do seu aceite</strong>. Se você recusar, o site funciona normalmente e nada é enviado a essas ferramentas.</p>
+        <p>Guardamos a sua escolha no próprio navegador por 180 dias. Você pode mudá-la quando quiser: <button type="button" class="link-cookies" data-cookies>rever minhas preferências de cookies</button>.</p>
+
+        <h2>6. Retenção e segurança</h2>
         <p>Mantemos os dados de contato pelo tempo necessário para atender à sua solicitação, cumprir obrigações legais ou manter relacionamento comercial ativo. Adotamos medidas técnicas de proteção no transporte (HTTPS) e no controle de acesso às contas de e-mail e sistemas internos.</p>
 
-        <h2>6. Seus direitos como titular</h2>
+        <h2>7. Seus direitos como titular</h2>
         <p>Você pode solicitar a confirmação da existência de tratamento, o acesso, a correção ou a exclusão dos seus dados pessoais a qualquer momento enviando um e-mail para <a href="mailto:contato@korbergmuller.com.br">contato@korbergmuller.com.br</a>.</p>
 
-        <p class="post-meta" style="margin-top:40px">Última atualização: 28 de novembro de 2026.</p>
+        <p class="post-meta" style="margin-top:40px">Última atualização: 30 de dezembro de 2026.</p>
       </div>
     </div>
   </section>
@@ -1025,7 +1024,7 @@ def build_404():
 # ---------- arquivos de apoio ----------
 def build_assets():
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-    css = "".join(open(os.path.join(SRC, f), encoding="utf-8").read() for f in ("base.css", "extra.css", "motion.css", "content.css", "charts.css"))
+    css = "".join(open(os.path.join(SRC, f), encoding="utf-8").read() for f in ("base.css", "extra.css", "motion.css", "content.css", "charts.css", "consentimento.css"))
     css += '''
 /* Rodapé com colunas de links */
 .foot-cols{display:flex;flex-wrap:wrap;gap:40px 56px}
@@ -1071,6 +1070,7 @@ def build_assets():
 '''
     open(os.path.join(OUT, "assets/site.css"), "w", encoding="utf-8").write(css)
     shutil.copy(os.path.join(SRC, "site.js"), os.path.join(OUT, "assets/site.js"))
+    shutil.copy(os.path.join(SRC, "consentimento.js"), os.path.join(OUT, "assets/consentimento.js"))
     open(os.path.join(OUT, "assets/js-flag.js"), "w").write('document.documentElement.classList.add("js");\n')
 
 def build_seo():

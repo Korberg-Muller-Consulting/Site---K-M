@@ -29,14 +29,17 @@
     s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM;
     document.head.appendChild(s);
   }
-  function apagarCookies(){
-    var partes = location.hostname.split("."), dominios = [""];
+  function apagarMedicao(){
+    var partes = location.hostname.split("."), dominios = [""], doGoogle = /^(_ga|_gid|_gat|_gcl)/;
     for (var i = 0; i < partes.length - 1; i++) dominios.push(partes.slice(i).join("."));
     document.cookie.split(";").forEach(function(c){
       var nome = c.split("=")[0].trim();
-      if (!/^(_ga|_gid|_gat|_gcl)/.test(nome)) return;
+      if (!doGoogle.test(nome)) return;
+      // Desliga o Analytics nesta página: sem isto, ele envia um último evento e regrava o cookie ao sair.
+      if (nome.indexOf("_ga_") === 0) window["ga-disable-G-" + nome.slice(4)] = true;
       dominios.forEach(function(d){ document.cookie = nome + "=; Max-Age=0; path=/" + (d ? "; domain=" + d : ""); });
     });
+    try { Object.keys(localStorage).forEach(function(k){ if (doGoogle.test(k)) localStorage.removeItem(k); }); } catch(e){}
   }
 
   function medirAltura(){
@@ -53,7 +56,7 @@
     gravarEscolha(escolha);
     fechar();
     if (escolha === "aceito") carregarMedicao();
-    else { apagarCookies(); if (carregado) location.reload(); }
+    else { apagarMedicao(); if (carregado) location.reload(); }
   }
   function botao(texto, escolha){
     var b = document.createElement("button");
@@ -86,5 +89,8 @@
   });
   var escolha = lerEscolha();
   if (escolha === "aceito") carregarMedicao();
-  else if (escolha === null) mostrar();
+  else {
+    apagarMedicao(); // limpa o que o Google tenha regravado ao sair da página anterior
+    if (escolha === null) mostrar();
+  }
 })();
